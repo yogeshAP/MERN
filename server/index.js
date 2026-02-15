@@ -39,22 +39,29 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Auth middleware
+const authMiddleware = require('./middleware/auth');
+
+// Auth routes (no protection)
+const authRoutes = require('./routes/auth');
+app.use('/api/auth', authRoutes);
+
 // Todo routes
 const todoRoutes = require('./routes/todos');
 app.use('/api/todos', todoRoutes);
 
-// Showroom routes
+// Showroom routes (protected)
 const tractorRoutes = require('./routes/tractors');
 const saleRoutes = require('./routes/sales');
 const purchaseRoutes = require('./routes/purchases');
 const sparePartRoutes = require('./routes/spareParts');
 const billRoutes = require('./routes/bills');
 
-app.use('/api/tractors', tractorRoutes);
-app.use('/api/sales', saleRoutes);
-app.use('/api/purchases', purchaseRoutes);
-app.use('/api/spare-parts', sparePartRoutes);
-app.use('/api/bills', billRoutes);
+app.use('/api/tractors', authMiddleware, tractorRoutes);
+app.use('/api/sales', authMiddleware, saleRoutes);
+app.use('/api/purchases', authMiddleware, purchaseRoutes);
+app.use('/api/spare-parts', authMiddleware, sparePartRoutes);
+app.use('/api/bills', authMiddleware, billRoutes);
 
 async function start() {
   const uri = process.env.MONGO_URI || 'mongodb://localhost:27017/mern_db';
