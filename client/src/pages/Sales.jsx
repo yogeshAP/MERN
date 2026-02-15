@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react'
-import { fetchSales, createSale, deleteSale, fetchTractors } from '../api'
+import { fetchSales, createSale, updateSale, deleteSale, fetchTractors } from '../api'
 
 export default function Sales() {
   const [sales, setSales] = useState([])
   const [tractors, setTractors] = useState([])
   const [form, setForm] = useState({ tractorId: '', quantity: '', pricePerUnit: '', customerName: '' })
+  const [editing, setEditing] = useState(null)
 
   useEffect(() => {
     loadData()
@@ -19,13 +20,33 @@ export default function Sales() {
   async function handleAdd(e) {
     e.preventDefault()
     if (!form.tractorId || !form.quantity || !form.pricePerUnit || !form.customerName) return
-    const sale = await createSale({
+    
+    const totalPrice = parseInt(form.quantity) * parseFloat(form.pricePerUnit)
+    const payload = {
       ...form,
       quantity: parseInt(form.quantity),
       pricePerUnit: parseFloat(form.pricePerUnit),
-      totalPrice: parseInt(form.quantity) * parseFloat(form.pricePerUnit),
-    })
-    setSales([sale, ...sales])
+      totalPrice,
+    }
+    
+    if (editing) {
+      const updatedSale = await updateSale(editing, payload)
+      setSales(sales.map((s) => (s._id === editing ? updatedSale : s)))
+      setEditing(null)
+    } else {
+      const sale = await createSale(payload)
+      setSales([sale, ...sales])
+    }
+    setForm({ tractorId: '', quantity: '', pricePerUnit: '', customerName: '' })
+  }
+
+  function handleEdit(sale) {
+    setEditing(sale._id)
+    setForm({ tractorId: sale.tractorId, quantity: sale.quantity, pricePerUnit: sale.pricePerUnit, customerName: sale.customerName })
+  }
+
+  function handleCancel() {
+    setEditing(null)
     setForm({ tractorId: '', quantity: '', pricePerUnit: '', customerName: '' })
   }
 
@@ -47,7 +68,8 @@ export default function Sales() {
         <input placeholder="Quantity" type="number" value={form.quantity} onChange={(e) => setForm({ ...form, quantity: e.target.value })} />
         <input placeholder="Price per Unit" type="number" value={form.pricePerUnit} onChange={(e) => setForm({ ...form, pricePerUnit: e.target.value })} />
         <input placeholder="Customer Name" value={form.customerName} onChange={(e) => setForm({ ...form, customerName: e.target.value })} />
-        <button type="submit">Add Sale</button>
+        <button type="submit">{editing ? 'Update Sale' : 'Add Sale'}</button>
+        {editing && <button type="button" onClick={handleCancel} style={{ marginLeft: 8 }}>Cancel</button>}
       </form>
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
@@ -61,13 +83,14 @@ export default function Sales() {
         </thead>
         <tbody>
           {sales.map((s) => (
-            <tr key={s._id}>
+            <tr key={s._id} style={{ backgroundColor: editing === s._id ? '#ffffcc' : 'transparent' }}>
               <td style={{ padding: 8, border: '1px solid #ddd' }}>{s.customerName}</td>
               <td style={{ padding: 8, border: '1px solid #ddd' }}>{s.quantity}</td>
               <td style={{ padding: 8, border: '1px solid #ddd' }}>${s.totalPrice}</td>
               <td style={{ padding: 8, border: '1px solid #ddd' }}>{s.paymentStatus}</td>
               <td style={{ padding: 8, border: '1px solid #ddd' }}>
-                <button onClick={() => handleDelete(s._id)}>Delete</button>
+                <button onClick={() => handleEdit(s)} style={{ marginRight: 8 }}>Edit</button>
+                <button onClick={() => handleDelete(s._id)} style={{ backgroundColor: '#dc3545', color: 'white', border: 'none' }}>Delete</button>
               </td>
             </tr>
           ))}

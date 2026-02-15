@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tractor Showroom Management System - Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        @media print {
+            body {
+                background-color: white;
+            }
+            .no-print {
+                display: none !important;
+            }
+            h1, h2, h3 {
+                page-break-after: avoid;
+            }
+            table {
+                page-break-inside: avoid;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: white;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #0066cc;
+            padding-bottom: 20px;
+        }
+
+        header h1 {
+            color: #0066cc;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .metadata {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #999;
+        }
+
+        .toc {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-left: 4px solid #0066cc;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
+
+        .toc h2 {
+            color: #0066cc;
+            margin-bottom: 15px;
+        }
+
+        .toc ul {
+            list-style-position: inside;
+        }
+
+        .toc li {
+            margin: 8px 0;
+        }
+
+        .toc a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #0066cc;
+            font-size: 2em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #0066cc;
+            font-size: 1.6em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid #0066cc;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #333;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .code-block {
+            background-color: #f5f5f5;
+            border-left: 3px solid #0066cc;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+            border-radius: 4px;
+        }
+
+        .code-inline {
+            background-color: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+        }
+
+        table th {
+            background-color: #0066cc;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        table tr:hover {
+            background-color: #f0f0f0;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-item {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid #0066cc;
+            border-radius: 4px;
+        }
+
+        .feature-item h4 {
+            color: #0066cc;
+            margin-bottom: 8px;
+        }
+
+        .section-box {
+            background-color: #f0f7ff;
+            border: 1px solid #0066cc;
+            border-radius: 4px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .section-box strong {
+            color: #0066cc;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .tech-item {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 4px;
+            border-top: 3px solid #0066cc;
+        }
+
+        .tech-item h4 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+
+        .tech-item ul {
+            margin-left: 20px;
+        }
+
+        .endpoints-table {
+            margin: 20px 0;
+        }
+
+        .highlight {
+            background-color: #ffffcc;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .badge-success {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .badge-warning {
+            background-color: #ffc107;
+            color: black;
+        }
+
+        .badge-info {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .page-break {
+            page-break-after: always;
+            margin: 40px 0;
+        }
+
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .button no-print {
+            background-color: #0066cc;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 20px 0;
+        }
+
+        .print-button {
+            background-color: #0066cc;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 20px 0;
+        }
+
+        .print-button:hover {
+            background-color: #0052a3;
+        }
+
+        @media (max-width: 600px) {
+            .feature-list,
+            .tech-stack {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🚜 Tractor Showroom Management System</h1>
+            <p>Complete Full-Stack MERN Application Documentation</p>
+            <div class="metadata">
+                <p>Version: 1.0.0 | Last Updated: February 2026</p>
+            </div>
+        </header>
+
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h2>Table of Contents</h2>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#architecture">System Architecture</a></li>
+                <li><a href="#tech-stack">Technology Stack</a></li>
+                <li><a href="#structure">Project Structure</a></li>
+                <li><a href="#getting-started">Getting Started</a></li>
+                <li><a href="#authentication">Authentication</a></li>
+                <li><a href="#database">Database Models</a></li>
+                <li><a href="#api">API Endpoints</a></li>
+                <li><a href="#usage">Usage Guide</a></li>
+                <li><a href="#seeding">Seeding Data</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+            </ul>
+        </div>
+
+        <!-- Overview Section -->
+        <section id="overview">
+            <h2>📋 Overview</h2>
+            <p>The Tractor Showroom Management System is a modern, comprehensive web application built with the MERN stack (MongoDB, Express, React, Node.js). It provides an integrated platform for managing all aspects of tractor showroom operations.</p>
+
+            <div class="section-box">
+                <strong>Core Capabilities:</strong>
+                <ul style="margin-top: 10px;">
+                    <li><strong>Tractor Inventory:</strong> Track and manage tractor models, specifications, and stock levels</li>
+                    <li><strong>Sales Management:</strong> Record and manage customer sales transactions with automatic inventory updates</li>
+                    <li><strong>Purchase Management:</strong> Track purchases from suppliers and manufacturers</li>
+                    <li><strong>Spare Parts:</strong> Maintain comprehensive spare parts inventory with categorization</li>
+                    <li><strong>Billing System:</strong> Generate and manage bills for all transaction types with auto-generated bill numbers</li>
+                    <li><strong>User Authentication:</strong> Secure JWT-based authentication system</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features">
+            <h2>✨ Features</h2>
+
+            <h3>🔐 Security</h3>
+            <ul>
+                <li>JWT (JSON Web Token) based authentication system</li>
+                <li>Password hashing with bcryptjs for secure credential storage</li>
+                <li>Protected routes for all showroom operations</li>
+                <li>Secure token storage in browser localStorage</li>
+                <li>Middleware-based authorization on backend</li>
+            </ul>
+
+            <h3>📦 Inventory Management</h3>
+            <ul>
+                <li>Real-time inventory tracking for all tractors</li>
+                <li>Automatic inventory synchronization on sales/purchases</li>
+                <li>Spare parts categorization and management</li>
+                <li>Stock level monitoring and status tracking</li>
+                <li>Quantity validation before operations</li>
+            </ul>
+
+            <h3>💼 Operations</h3>
+            <ul>
+                <li><strong>Sales Module:</strong> Record customer sales with automatic inventory decrement</li>
+                <li><strong>Purchase Module:</strong> Track supplier purchases with automatic inventory increment</li>
+                <li><strong>Billing System:</strong> Auto-generated bill numbers with flexible bill types</li>
+                <li><strong>Spare Parts:</strong> Comprehensive parts inventory with supplier information</li>
+            </ul>
+
+            <h3>✏️ CRUD Operations</h3>
+            <ul>
+                <li>Full Create, Read, Update, Delete functionality on all entities</li>
+                <li>Edit existing records with visual feedback highlighting</li>
+                <li>Form validation on all inputs</li>
+                <li>Intuitive Add/Edit mode toggling</li>
+            </ul>
+
+            <h3>🎨 User Interface</h3>
+            <ul>
+                <li>Responsive sidebar navigation system</li>
+                <li>Clean, intuitive table-based layouts</li>
+                <li>Real-time form switching between Add/Edit modes</li>
+                <li>Status indicators for all transactions</li>
+                <li>Professional styling and responsive design</li>
+            </ul>
+        </section>
+
+        <!-- Architecture Section -->
+        <section id="architecture">
+            <h2>🏗️ System Architecture</h2>
+            
+            <div class="code-block">
+┌─────────────────────────────────┐
+│   React Frontend (Vite)         │
+│  - Login/Signup Pages           │
+│  - Showroom Management Pages    │
+│  - AuthContext for State        │
+│  - Protected Routes             │
+└────────────┬────────────────────┘
+             │ HTTP/REST API
+             │ JWT Authorization
+┌────────────▼────────────────────┐
+│   Express Backend               │
+│  - Auth Routes                  │
+│  - CRUD Routes                  │
+│  - Auth Middleware              │
+│  - Error Handling               │
+└────────────┬────────────────────┘
+             │ Mongoose ODM
+┌────────────▼────────────────────┐
+│   MongoDB Database              │
+│  - Users Collection             │
+│  - Tractors Collection          │
+│  - Sales Collection             │
+│  - Purchases Collection         │
+│  - SpareParts Collection        │
+│  - Bills Collection             │
+└─────────────────────────────────┘
+            </div>
+
+            <h3>Architecture Flow</h3>
+            <p><strong>Client Layer:</strong> React-based frontend with Vite bundler provides responsive UI with protected routes and real-time updates.</p>
+            <p><strong>API Layer:</strong> Express server handles RESTful endpoints with JWT middleware for authentication and authorization.</p>
+            <p><strong>Data Layer:</strong> MongoDB stores all application data with Mongoose providing schema validation and ODM capabilities.</p>
+        </section>
+
+        <!-- Technology Stack -->
+        <section id="tech-stack">
+            <h2>🛠️ Technology Stack</h2>
+
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <h4>Frontend</h4>
+                    <ul>
+                        <li>React 18.2 - UI library</li>
+                        <li>Vite 5.0 - Build tool</li>
+                        <li>React Router 6.x - Routing</li>
+                        <li>Context API - State management</li>
+                    </ul>
+                </div>
+
+                <div class="tech-item">
+                    <h4>Backend</h4>
+                    <ul>
+                        <li>Node.js - Runtime</li>
+                        <li>Express 5.2 - Web framework</li>
+                        <li>Mongoose 9.2 - MongoDB ODM</li>
+                        <li>JWT - Authentication</li>
+                        <li>bcryptjs - Password hashing</li>
+                    </ul>
+                </div>
+
+                <div class="tech-item">
+                    <h4>Database</h4>
+                    <ul>
+                        <li>MongoDB - NoSQL database</li>
+                        <li>Mongoose - Schema validation</li>
+                    </ul>
+                </div>
+
+                <div class="tech-item">
+                    <h4>Tools & Dev</h4>
+                    <ul>
+                        <li>Nodemon - Dev auto-reload</li>
+                        <li>Git - Version control</li>
+                        <li>Docker - Containerization</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Database Models -->
+        <section id="database">
+            <h2>💾 Database Models</h2>
+
+            <h3>User Model</h3>
+            <div class="code-block">
+{
+  email: String (unique),
+  password: String (hashed),
+  createdAt: Date,
+  updatedAt: Date
+}
+            </div>
+
+            <h3>Tractor Model</h3>
+            <div class="code-block">
+{
+  model: String,
+  manufacturer: String,
+  price: Number,
+  specifications: String,
+  quantity: Number,
+  createdAt: Date,
+  updatedAt: Date
+}
+            </div>
+
+            <h3>Sale Model</h3>
+            <div class="code-block">
+{
+  tractorId: ObjectId (ref: Tractor),
+  quantity: Number,
+  pricePerUnit: Number,
+  totalPrice: Number,
+  customerName: String,
+  paymentStatus: String (pending/completed),
+  createdAt: Date,
+  updatedAt: Date
+}
+            </div>
+
+            <h3>Purchase Model</h3>
+            <div class="code-block">
+{
+  tractorId: ObjectId (ref: Tractor),
+  quantity: Number,
+  costPerUnit: Number,
+  totalCost: Number,
+  supplierName: String,
+  paymentStatus: String (pending/completed),
+  createdAt: Date,
+  updatedAt: Date
+}
+            </div>
+
+            <h3>SparePart Model</h3>
+            <div class="code-block">
+{
+  name: String,
+  part_code: String,
+  category: String,
+  price: Number,
+  quantity: Number,
+  supplier: String,
+  createdAt: Date,
+  updatedAt: Date
+}
+            </div>
+
+            <h3>Bill Model</h3>
+            <div class="code-block">
+{
+  billNumber: String (auto-generated),
+  billType: String (sale/purchase/spare_parts),
+  itemName: String,
+  totalAmount: Number,
+  grandTotal: Number,
+  partyName: String,
+  paymentStatus: String (pending/completed),
+  notes: String,
+  createdAt: Date,
+  updatedAt: Date
+}
+            </div>
+        </section>
+
+        <!-- API Endpoints -->
+        <section id="api">
+            <h2>🔌 API Endpoints</h2>
+
+            <h3>Tractors</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Protected</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-info">GET</span></td>
+                        <td><span class="code-inline">/api/tractors</span></td>
+                        <td>Yes</td>
+                        <td>Get all tractors</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-success">POST</span></td>
+                        <td><span class="code-inline">/api/tractors</span></td>
+                        <td>Yes</td>
+                        <td>Create new tractor</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-warning">PUT</span></td>
+                        <td><span class="code-inline">/api/tractors/:id</span></td>
+                        <td>Yes</td>
+                        <td>Update tractor</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge" style="background-color: #dc3545; color: white;">DELETE</span></td>
+                        <td><span class="code-inline">/api/tractors/:id</span></td>
+                        <td>Yes</td>
+                        <td>Delete tractor</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Sales, Purchases, Spare Parts, Bills</h3>
+            <p>Each module follows the same RESTful pattern:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Pattern</th>
+                        <th>Protected</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-info">GET</span></td>
+                        <td><span class="code-inline">/api/{module}</span></td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-success">POST</span></td>
+                        <td><span class="code-inline">/api/{module}</span></td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-warning">PUT</span></td>
+                        <td><span class="code-inline">/api/{module}/:id</span></td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge" style="background-color: #dc3545; color: white;">DELETE</span></td>
+                        <td><span class="code-inline">/api/{module}/:id</span></td>
+                        <td>Yes</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Authentication (Not Protected)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-success">POST</span></td>
+                        <td><span class="code-inline">/api/auth/signup</span></td>
+                        <td>Register new user</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-success">POST</span></td>
+                        <td><span class="code-inline">/api/auth/login</span></td>
+                        <td>Login user</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-info">GET</span></td>
+                        <td><span class="code-inline">/api/auth/me</span></td>
+                        <td>Get current user (Protected)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Getting Started -->
+        <section id="getting-started">
+            <h2>🚀 Getting Started</h2>
+
+            <h3>Prerequisites</h3>
+            <ul>
+                <li>Node.js 16+ and npm</li>
+                <li>MongoDB 5.0+ or Docker</li>
+                <li>Git</li>
+            </ul>
+
+            <h3>Installation Steps</h3>
+
+            <h4>1. Clone the repository</h4>
+            <div class="code-block">cd C:/MERN</div>
+
+            <h4>2. Install backend dependencies</h4>
+            <div class="code-block">cd server
+npm install</div>
+
+            <h4>3. Install frontend dependencies</h4>
+            <div class="code-block">cd ../client
+npm install</div>
+
+            <h4>4. Configure environment variables</h4>
+            <p>Create <span class="code-inline">.env</span> file in <span class="code-inline">server/</span> directory:</p>
+            <div class="code-block">MONGODB_URI=mongodb://localhost:27017/mern_showroom
+PORT=5000
+JWT_SECRET=your-secret-key-change-in-production
+SKIP_DB=false</div>
+
+            <h3>Running the Application</h3>
+
+            <h4>Start MongoDB (if not using Docker)</h4>
+            <div class="code-block">mongod</div>
+
+            <h4>Start the backend server</h4>
+            <div class="code-block">cd server
+npm run dev</div>
+            <p>Server runs on <span class="code-inline">http://localhost:5000</span></p>
+
+            <h4>Start the frontend development server (new terminal)</h4>
+            <div class="code-block">cd client
+npm run dev</div>
+            <p>Client runs on <span class="code-inline">http://localhost:5175</span></p>
+
+            <h4>Open in browser</h4>
+            <div class="code-block">http://localhost:5175</div>
+        </section>
+
+        <!-- Authentication -->
+        <section id="authentication">
+            <h2>🔐 Authentication System</h2>
+
+            <h3>How It Works</h3>
+            <ol>
+                <li><strong>Registration:</strong> User creates account with email and password</li>
+                <li><strong>Password Hashing:</strong> Password is securely hashed using bcryptjs</li>
+                <li><strong>Token Generation:</strong> JWT token is generated on login/signup</li>
+                <li><strong>Token Storage:</strong> Token stored in browser localStorage</li>
+                <li><strong>Protected Requests:</strong> All API requests include token in Authorization header</li>
+                <li><strong>Token Verification:</strong> Backend middleware verifies token on protected endpoints</li>
+            </ol>
+
+            <h3>Test Credentials (After Seeding)</h3>
+            <div class="section-box">
+                <strong>Email:</strong> demo@showroom.com<br>
+                <strong>Password:</strong> demo123
+            </div>
+
+            <h3>Authentication Endpoints</h3>
+            <div class="code-block">POST /api/auth/signup
+Body: { email: string, password: string }
+Returns: { user, token }
+
+POST /api/auth/login
+Body: { email: string, password: string }
+Returns: { user, token }
+
+GET /api/auth/me (Protected)
+Returns: { user }</div>
+        </section>
+
+        <!-- Usage Guide -->
+        <section id="usage">
+            <h2>📖 Usage Guide</h2>
+
+            <h3>1. Login/Registration</h3>
+            <ul>
+                <li><strong>First Time:</strong> Click "Sign up" and create account</li>
+                <li><strong>Returning Users:</strong> Login with credentials</li>
+                <li><strong>Session:</strong> Token persists until logout</li>
+            </ul>
+
+            <h3>2. Tractor Management</h3>
+            <ul>
+                <li><strong>View:</strong> Dashboard shows all tractors with quantities</li>
+                <li><strong>Add:</strong> Click "Add Tractor" button to add new model</li>
+                <li><strong>Edit:</strong> Click "Edit" button to modify details</li>
+                <li><strong>Delete:</strong> Click "Delete" to remove from inventory</li>
+                <li><strong>Fields:</strong> Model, Manufacturer, Price, Specifications, Quantity</li>
+            </ul>
+
+            <h3>3. Sales Module</h3>
+            <ul>
+                <li>Select tractor and enter sale details</li>
+                <li>Inventory automatically decreases on sale creation</li>
+                <li>Track payment status (pending/completed)</li>
+                <li>Edit or delete sales records</li>
+                <li>All sales history maintained</li>
+            </ul>
+
+            <h3>4. Purchase Module</h3>
+            <ul>
+                <li>Record supplier purchases with details</li>
+                <li>Inventory automatically increases on purchase</li>
+                <li>Track supplier and payment status</li>
+                <li>Modify or delete purchase records</li>
+                <li>Replenishes inventory efficiently</li>
+            </ul>
+
+            <h3>5. Spare Parts Management</h3>
+            <ul>
+                <li>Monitor stock levels across parts</li>
+                <li>Categorize parts by type</li>
+                <li>Track supplier information</li>
+                <li>Manage pricing</li>
+                <li>Full CRUD operations</li>
+            </ul>
+
+            <h3>6. Billing System</h3>
+            <ul>
+                <li>Auto-generated bill numbers</li>
+                <li>Flexible bill types (sale/purchase/spare parts)</li>
+                <li>Payment tracking</li>
+                <li>Edit and delete capabilities</li>
+                <li>Complete bill history</li>
+            </ul>
+        </section>
+
+        <!-- Seeding Data -->
+        <section id="seeding">
+            <h2>🌱 Seeding Sample Data</h2>
+
+            <h3>Run Seed Script</h3>
+            <div class="code-block">cd server
+npm run seed</div>
+
+            <h3>What Gets Seeded</h3>
+            <ul>
+                <li><strong>4 Tractors:</strong> Different models with specifications</li>
+                <li><strong>3 Sales:</strong> Customer transactions</li>
+                <li><strong>3 Purchases:</strong> Supplier deliveries</li>
+                <li><strong>5 Spare Parts:</strong> Various categories</li>
+                <li><strong>3 Bills:</strong> Multiple transaction types</li>
+                <li><strong>1 Test User:</strong> For immediate testing</li>
+            </ul>
+
+            <h3>Sample Tractors</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Manufacturer</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>John Deere 5310</td>
+                        <td>John Deere</td>
+                        <td>$45,000</td>
+                    </tr>
+                    <tr>
+                        <td>Massey Ferguson MF 241</td>
+                        <td>Massey Ferguson</td>
+                        <td>$35,000</td>
+                    </tr>
+                    <tr>
+                        <td>Swaraj 735 FE</td>
+                        <td>Swaraj</td>
+                        <td>$28,000</td>
+                    </tr>
+                    <tr>
+                        <td>Sonalika DI 745 III</td>
+                        <td>Sonalika</td>
+                        <td>$31,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Troubleshooting -->
+        <section id="troubleshooting">
+            <h2>🔧 Troubleshooting</h2>
+
+            <h3>Port Already in Use</h3>
+            <p><strong>Issue:</strong> Frontend on 5175 or Backend on 5000 showing port in use</p>
+            <p><strong>Solution:</strong> Stop other processes or change port configuration</p>
+
+            <h3>MongoDB Connection Failed</h3>
+            <p><strong>Issue:</strong> Cannot connect to MongoDB</p>
+            <p><strong>Solution:</strong></p>
+            <ul>
+                <li>Ensure MongoDB is running: <span class="code-inline">mongod</span></li>
+                <li>Check MONGODB_URI in .env file</li>
+                <li>Verify MongoDB is accessible on localhost:27017</li>
+            </ul>
+
+            <h3>Token Expired</h3>
+            <p><strong>Issue:</strong> Session lost or unauthorized error</p>
+            <p><strong>Solution:</strong> Clear localStorage and login again</p>
+
+            <h3>Changes Not Reflected</h3>
+            <p><strong>Issue:</strong> Code changes not showing</p>
+            <p><strong>Solution:</strong></p>
+            <ul>
+                <li>Backend: File auto-restarts with nodemon</li>
+                <li>Frontend: Vite hot-reloads automatically</li>
+                <li>Check browser console for errors</li>
+            </ul>
+        </section>
+
+        <!-- Best Practices -->
+        <section>
+            <h2>✅ Best Practices</h2>
+            <ul>
+                <li>Always backup data before running seed script</li>
+                <li>Change JWT_SECRET in production environments</li>
+                <li>Use strong passwords for user accounts</li>
+                <li>Regular database backups for production</li>
+                <li>Monitor inventory levels regularly</li>
+                <li>Validate all inputs before submission</li>
+                <li>Keep dependencies updated for security</li>
+            </ul>
+        </section>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Tractor Showroom Management System | Version 1.0.0 | February 2026</p>
+            <p>📧 For support, check the troubleshooting section or review API documentation</p>
+            <p style="margin-top: 20px;">
+                <button class="print-button no-print" onclick="window.print()">🖨️ Print / Export as PDF</button>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

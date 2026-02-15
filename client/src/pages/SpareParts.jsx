@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react'
-import { fetchSpareParts, createSparePart, deleteSparePart } from '../api'
+import { fetchSpareParts, createSparePart, updateSparePart, deleteSparePart } from '../api'
 
 export default function SpareParts() {
   const [spareParts, setSpareParts] = useState([])
   const [form, setForm] = useState({ name: '', part_code: '', category: '', price: '', quantity: '', supplier: '' })
+  const [editing, setEditing] = useState(null)
 
   useEffect(() => {
     loadSpareParts()
@@ -17,8 +18,27 @@ export default function SpareParts() {
   async function handleAdd(e) {
     e.preventDefault()
     if (!form.name || !form.price) return
-    const sparePart = await createSparePart({ ...form, price: parseFloat(form.price), quantity: parseInt(form.quantity) || 0 })
-    setSpareParts([sparePart, ...spareParts])
+    
+    const payload = { ...form, price: parseFloat(form.price), quantity: parseInt(form.quantity) || 0 }
+    
+    if (editing) {
+      const updatedPart = await updateSparePart(editing, payload)
+      setSpareParts(spareParts.map((p) => (p._id === editing ? updatedPart : p)))
+      setEditing(null)
+    } else {
+      const sparePart = await createSparePart(payload)
+      setSpareParts([sparePart, ...spareParts])
+    }
+    setForm({ name: '', part_code: '', category: '', price: '', quantity: '', supplier: '' })
+  }
+
+  function handleEdit(part) {
+    setEditing(part._id)
+    setForm({ name: part.name, part_code: part.part_code, category: part.category, price: part.price, quantity: part.quantity, supplier: part.supplier })
+  }
+
+  function handleCancel() {
+    setEditing(null)
     setForm({ name: '', part_code: '', category: '', price: '', quantity: '', supplier: '' })
   }
 
@@ -37,7 +57,8 @@ export default function SpareParts() {
         <input placeholder="Price" type="number" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} />
         <input placeholder="Quantity" type="number" value={form.quantity} onChange={(e) => setForm({ ...form, quantity: e.target.value })} />
         <input placeholder="Supplier" value={form.supplier} onChange={(e) => setForm({ ...form, supplier: e.target.value })} />
-        <button type="submit">Add Spare Part</button>
+        <button type="submit">{editing ? 'Update Spare Part' : 'Add Spare Part'}</button>
+        {editing && <button type="button" onClick={handleCancel} style={{ marginLeft: 8 }}>Cancel</button>}
       </form>
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
@@ -52,14 +73,15 @@ export default function SpareParts() {
         </thead>
         <tbody>
           {spareParts.map((p) => (
-            <tr key={p._id}>
+            <tr key={p._id} style={{ backgroundColor: editing === p._id ? '#ffffcc' : 'transparent' }}>
               <td style={{ padding: 8, border: '1px solid #ddd' }}>{p.name}</td>
               <td style={{ padding: 8, border: '1px solid #ddd' }}>{p.part_code}</td>
               <td style={{ padding: 8, border: '1px solid #ddd' }}>{p.category}</td>
               <td style={{ padding: 8, border: '1px solid #ddd' }}>${p.price}</td>
               <td style={{ padding: 8, border: '1px solid #ddd' }}>{p.quantity}</td>
               <td style={{ padding: 8, border: '1px solid #ddd' }}>
-                <button onClick={() => handleDelete(p._id)}>Delete</button>
+                <button onClick={() => handleEdit(p)} style={{ marginRight: 8 }}>Edit</button>
+                <button onClick={() => handleDelete(p._id)} style={{ backgroundColor: '#dc3545', color: 'white', border: 'none' }}>Delete</button>
               </td>
             </tr>
           ))}
