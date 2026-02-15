@@ -1,0 +1,13 @@
+{
+  "name": "mern-app",
+  "private": true,
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "start:server": "npm --prefix server start",
+    "start:client": "npm --prefix client start",
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.0"
+  }
+}
