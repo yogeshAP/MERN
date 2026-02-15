@@ -43,6 +43,19 @@ app.get('/api/health', (req, res) => {
 const todoRoutes = require('./routes/todos');
 app.use('/api/todos', todoRoutes);
 
+// Showroom routes
+const tractorRoutes = require('./routes/tractors');
+const saleRoutes = require('./routes/sales');
+const purchaseRoutes = require('./routes/purchases');
+const sparePartRoutes = require('./routes/spareParts');
+const billRoutes = require('./routes/bills');
+
+app.use('/api/tractors', tractorRoutes);
+app.use('/api/sales', saleRoutes);
+app.use('/api/purchases', purchaseRoutes);
+app.use('/api/spare-parts', sparePartRoutes);
+app.use('/api/bills', billRoutes);
+
 async function start() {
   const uri = process.env.MONGO_URI || 'mongodb://localhost:27017/mern_db';
   const skipDb = String(process.env.SKIP_DB || '').toLowerCase() === 'true';
