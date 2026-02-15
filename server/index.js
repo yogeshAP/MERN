@@ -4,12 +4,44 @@ require('dotenv').config();
 
 const app = express();
 app.use(express.json());
+const cors = require('cors');
+app.use(cors());
 
 const PORT = process.env.PORT || 5000;
 
 app.get('/api/ping', (req, res) => {
   res.json({ message: 'pong' });
 });
+
+function dbStateString(state) {
+  // 0 = disconnected, 1 = connected, 2 = connecting, 3 = disconnecting
+  switch (state) {
+    case 0:
+      return 'disconnected';
+    case 1:
+      return 'connected';
+    case 2:
+      return 'connecting';
+    case 3:
+      return 'disconnecting';
+    default:
+      return 'unknown';
+  }
+}
+
+app.get('/api/health', (req, res) => {
+  const state = mongoose.connection.readyState;
+  res.json({
+    api: 'ok',
+    uptime_seconds: Math.floor(process.uptime()),
+    db: dbStateString(state),
+    dbState: state,
+  });
+});
+
+// Todo routes
+const todoRoutes = require('./routes/todos');
+app.use('/api/todos', todoRoutes);
 
 async function start() {
   const uri = process.env.MONGO_URI || 'mongodb://localhost:27017/mern_db';

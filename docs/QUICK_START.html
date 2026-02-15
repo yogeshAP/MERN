@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MERN Quick Start</title>
+  <style>body{font-family:Arial,Helvetica,sans-serif;max-width:800px;margin:24px auto;color:#111}h1{font-size:20px}pre{background:#f8f8f8;padding:12px;border-radius:6px;overflow:auto}</style>
+</head>
+<body>
+  <h1>MERN Quick Start (One Page)</h1>
+  <p><strong>Purpose:</strong> Run the minimal MERN Todos app locally or with Docker.</p>
+  <h2>Prerequisites</h2>
+  <ul>
+    <li>Node.js (18+), npm</li>
+    <li>MongoDB (local) or Docker</li>
+    <li>(Optional) Docker & Docker Compose</li>
+  </ul>
+  <h2>Quick commands</h2>
+  <h3>1) Install deps</h3>
+  <pre>cd server
+npm install
+cd ../client
+npm install</pre>
+  <h3>2) Start MongoDB</h3>
+  <p>Local: start MongoDB service</p>
+  <pre>docker run -d --name mern-mongo -p 27017:27017 -v mern-data:/data/db mongo:6</pre>
+  <h3>3) Start server</h3>
+  <pre>cd server
+npm run dev</pre>
+  <h3>4) Start client</h3>
+  <pre>cd client
+npm run dev</pre>
+  <p>Open the client URL printed by Vite (e.g. <strong>http://localhost:5173</strong>). API server: <strong>http://localhost:5000</strong></p>
+  <h2>Useful endpoints</h2>
+  <ul>
+    <li><code>GET /api/ping</code> → { message: "pong" }</li>
+    <li><code>GET /api/health</code> → uptime + DB state</li>
+    <li><code>GET/POST/PUT/DELETE /api/todos</code> → Todos CRUD</li>
+  </ul>
+  <h2>Docker Compose (one command)</h2>
+  <pre>docker compose up --build
+# client -> http://localhost:5173
+# server -> http://localhost:5000</pre>
+  <h2>Notes</h2>
+  <ul>
+    <li><code>server/.env</code> holds <code>PORT</code>, <code>MONGO_URI</code>, <code>SKIP_DB</code>.</li>
+    <li>If Vite/native build errors on Windows: remove <code>client/node_modules</code> and <code>client/package-lock.json</code>, then <code>npm install</code>.</li>
+  </ul>
+  <h2>Files to inspect</h2>
+  <ul>
+    <li><code>server/index.js</code>, <code>server/routes/todos.js</code>, <code>server/models/Todo.js</code></li>
+    <li><code>client/src/Todos.jsx</code>, <code>client/src/api.js</code></li>
+  </ul>
+  <p>Try adding a Todo in the client. To generate a PDF, open this page in a browser and print to PDF.</p>
+</body>
+</html>
