@@ -162,6 +162,7 @@ async function seedDatabase() {
     // Create sample bills
     const bills = await Bill.create([
       {
+        billNumber: 'BILL-001',
         billType: 'sale',
         itemName: 'John Deere 5310 x 2',
         totalAmount: 90000,
@@ -171,6 +172,7 @@ async function seedDatabase() {
         notes: 'Delivery scheduled for next week'
       },
       {
+        billNumber: 'BILL-002',
         billType: 'purchase',
         itemName: 'Massey Ferguson MF 241 x 3',
         totalAmount: 96000,
@@ -180,6 +182,7 @@ async function seedDatabase() {
         notes: 'Payment due on delivery'
       },
       {
+        billNumber: 'BILL-003',
         billType: 'spare_parts',
         itemName: 'Engine Oil Filter x 5, Air Filter x 3, Spark Plug x 10',
         totalAmount: 3360,

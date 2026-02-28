@@ -64,7 +64,7 @@ app.use('/api/spare-parts', authMiddleware, sparePartRoutes);
 app.use('/api/bills', authMiddleware, billRoutes);
 
 async function start() {
-  const uri = process.env.MONGO_URI || 'mongodb://localhost:27017/mern_db';
+  const uri = process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb://localhost:27017/mern_showroom';
   const skipDb = String(process.env.SKIP_DB || '').toLowerCase() === 'true';
 
   if (skipDb) {
